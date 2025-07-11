@@ -1,34 +1,109 @@
 package com.interpreter;
 
-/*
-To write the lexer:
-- Declare the token types as enums
-- Map the Token types to their corresponding characters
-*/
-
 import com.interpreter.Token;
+
+/*
+Remember that for any lexer... don't try to create the stream of tokens in one go...
+You have to lex one token at a time.
+ */
+
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Lexer {
-    static HashMap<String, TokenType > TokenMap = new HashMap<>();
+    static HashMap<Character, TokenType > TokenMap = new HashMap<>();
     String input;
     int seek = 0;
-    Token[] tokens;
+    ArrayList<Token> tokens = new ArrayList<>();
 
     static {
-        TokenMap.put("+", TokenType.PLUS);
-        TokenMap.put("-", TokenType.MINUS);
-        TokenMap.put("*", TokenType.MULT);
-        TokenMap.put("/", TokenType.DIV);
-        TokenMap.put("(", TokenType.LPAREN);
-        TokenMap.put(")", TokenType.RPAREN);
+        TokenMap.put('+', TokenType.PLUS);
+        TokenMap.put('-', TokenType.MINUS);
+        TokenMap.put('*', TokenType.MULT);
+        TokenMap.put('/', TokenType.DIV);
+        TokenMap.put('(', TokenType.LPAREN);
+        TokenMap.put(')', TokenType.RPAREN);
     }
 
     public Lexer(String str){
         this.input = str;
+//        tokenize();
     }
 
+    Character getChr() {
+        if (seek == input.length()) {
+            return ' ';
+        }
+        return input.charAt(seek++);
+    }
     void tokenize() {
         //Todo: Write the tokenizer function here... might need to make Token[] into the Java equivalent of a vector
+
+        /*
+        lexNumber():
+            // integer part
+            if its a digit,
+                loop until no more digits.
+            // decimal part:
+            if its a dot,
+                if it's a digit,
+                    loop until no more digits.
+                else,
+                    illegal token
+        lexToken():
+            if its a digit,
+                lexNumber()
+            if its available in the Hashmap
+                operator token
+            else,
+                illegal token
+        */
+        /* Character chr;
+        while (seek < input.length()) {
+            chr = getChr();
+            Token token = new Token(TokenType.ILLEGAL, seek-1);
+            if (chr == ' ') {
+                chr = getChr();
+            }
+            if (Character.isDigit(chr)) {
+                while (Character.isDigit(chr)) {
+                    token.length++;
+                    chr = getChr();
+                }
+                token.type = TokenType.NUMBER;
+            }
+            if (chr == '.') {
+                if (Character.isDigit(chr)) {
+                    while (Character.isDigit(chr)) {
+                        token.length++;
+                        chr = getChr();
+                    }
+                    token.type = TokenType.NUMBER;
+                }
+            }
+            if (token.type != TokenType.ILLEGAL) {
+                tokens.add(token);
+                continue;
+            }
+            TokenType typeInMap = TokenMap.get(chr);
+            if (typeInMap != null) {
+                token.type = typeInMap;
+                token.length++;
+            }
+            tokens.add(token);
+        }
+ */
+    }
+    Token lexNumber() {
+
+    }
+    Token lexToken() {
+        Token curToken = new Token(TokenType.ILLEGAL, seek);
+
+    }
+    void printTokens() {
+        for (Token tok : tokens) {
+            System.out.print(tok.type + "(" + input.substring(tok.getStart(), tok.getEnd()) + "), ");
+        }
     }
 }

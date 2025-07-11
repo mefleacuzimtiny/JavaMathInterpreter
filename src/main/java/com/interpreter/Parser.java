@@ -2,6 +2,8 @@ package com.interpreter;
 
 import com.interpreter.Lexer;
 
+// Constructs tree
+
 class Node {
     Token token;
     Node left;
@@ -9,5 +11,7 @@ class Node {
 }
 
 public class Parser {
+    public Parser(Lexer lexer) {
 
+    }
 }
