@@ -16,12 +16,28 @@ public class Token {
     public Token(TokenType kind, int start) {
         this.type = kind;
         this.pos = start;
+        this.length = 1;
+    }
+    public Token(TokenType kind, int start, int len) {
+        this.type = kind;
+        this.pos = start;
+        this.length = len;
     }
 
     public int getStart() {
-        return pos;
+        return this.pos;
     }
     public int getEnd() {
-        return pos + length;
+        return this.pos + this.length;
+    }
+    public void setStart(int start) {
+        this.pos = start;
+    }
+    public void setType(TokenType tokentype) {
+        this.type = tokentype;
+    }
+    public void setData(TokenType tokentype, int len) {
+        this.type = tokentype;
+        this.length = len;
     }
 }

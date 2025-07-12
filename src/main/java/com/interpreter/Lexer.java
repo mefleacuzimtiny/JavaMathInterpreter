@@ -38,7 +38,6 @@ public class Lexer {
     }
     void tokenize() {
         //Todo: Write the tokenizer function here... might need to make Token[] into the Java equivalent of a vector
-
         /*
         lexNumber():
             // integer part
@@ -93,13 +92,37 @@ public class Lexer {
             tokens.add(token);
         }
  */
+        while (seek < input.length()) {
+             tokens.add(lexToken());
+        }
     }
-    Token lexNumber() {
-
+    int numTokenLen() {
+        int len = 1;
+        while (seek < input.length() && Character.isDigit(getChr())) {
+            len++;
+        }
+        if (seek != input.length()) {
+            seek--;     // to prevent the last token from repeating if it's a number token
+        }
+        return len;
     }
     Token lexToken() {
         Token curToken = new Token(TokenType.ILLEGAL, seek);
-
+        Character chr = getChr();
+        if (chr == ' ') {
+            chr = getChr();
+        }
+        if (Character.isDigit(chr)) {
+            curToken.setType(TokenType.NUMBER);
+            curToken.length = numTokenLen();
+//            curToken.setData(TokenType.NUMBER, numTokenLen());
+            return curToken;
+        }
+        if (TokenMap.get(chr) != null) {
+            curToken.setType(TokenMap.get(chr));
+            return curToken;
+        }
+        return curToken;
     }
     void printTokens() {
         for (Token tok : tokens) {
