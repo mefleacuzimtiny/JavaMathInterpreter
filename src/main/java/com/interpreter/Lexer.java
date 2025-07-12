@@ -27,10 +27,13 @@ public class Lexer {
 
     public Lexer(String str){
         this.input = str;
-//        tokenize();
+        tokenize();
     }
 
     Character getChr() {
+        while (seek < input.length() && input.charAt(seek) == ' ') {
+            seek++;
+        }
         if (seek == input.length()) {
             return ' ';
         }
@@ -101,17 +104,14 @@ public class Lexer {
         while (seek < input.length() && Character.isDigit(getChr())) {
             len++;
         }
-        if (seek != input.length()) {
-            seek--;     // to prevent the last token from repeating if it's a number token
+        if (seek != input.length()) { // if guard is to prevent the last token from repeating if it's a number token
+            seek--;
         }
         return len;
     }
     Token lexToken() {
-        Token curToken = new Token(TokenType.ILLEGAL, seek);
         Character chr = getChr();
-        if (chr == ' ') {
-            chr = getChr();
-        }
+        Token curToken = new Token(TokenType.ILLEGAL, seek-1);
         if (Character.isDigit(chr)) {
             curToken.setType(TokenType.NUMBER);
             curToken.length = numTokenLen();
