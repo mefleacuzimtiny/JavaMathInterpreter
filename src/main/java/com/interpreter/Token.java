@@ -33,6 +33,9 @@ public class Token {
     public void setStart(int start) {
         this.pos = start;
     }
+    public void setEnd(int end) {
+        this.length = end - this.pos;
+    }
     public void setType(TokenType tokentype) {
         this.type = tokentype;
     }
