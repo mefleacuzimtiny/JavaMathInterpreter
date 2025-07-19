@@ -30,6 +30,18 @@ public class Lexer {
         tokenize();
     }
 
+    String getTokenString(Token tok) {
+        if (tok.type == TokenType.EOL) {
+            return "EOL";
+        }
+        return input.substring(tok.getStart(), tok.getEnd());
+    }
+    public static String getTokenString(Token tok, String inp) {
+        if (tok.type == TokenType.EOL) {
+            return "Token(EOL)";
+        }
+        return inp.substring(tok.getStart(), tok.getEnd());
+    }
     Character prevChr(){
         return input.charAt(seek-1);
     }
@@ -43,32 +55,26 @@ public class Lexer {
         return input.charAt(seek++);
     }
     void tokenize() {
-        while (seek < input.length()) {
-             tokens.add(lexToken());
+        try {
+            while (seek < input.length()) {
+                tokens.add(lexToken());
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
+        tokens.add(new Token(TokenType.EOL, -1));
     }
-    int intLen() {
-        int len = 1;
-        while (seek < input.length() && Character.isDigit(getChr())) {
-            len++;
+    void skipSpaces() {
+        while (seek < input.length() && input.charAt(seek) == ' ') {
+            seek++;
         }
-        return len;
     }
     int numTokenLen(char startchar) {
-        /*
-        if digit:
-            count digits
-        if dot:
-            if digit:
-                count digits
-            else:
-                illegal token
-         */
-
         int len = 1;
         int dots = startchar == '.'? 1 : 0;
+        Character chr = startchar;
         while (seek < input.length()) {
-            Character chr = getChr();
+            chr = getChr();
             if (Character.isDigit(chr)) {
                 len++;
             } else if (chr == '.') {
@@ -78,7 +84,7 @@ public class Lexer {
                 break;
             }
         }
-        if (seek != input.length()) { // if guard is to prevent the last token from repeating if it's a number token
+        if (seek != input.length() || chr == ')') { // if guard is to prevent the last token from repeating if it's a number token
             seek--;
         }
         if (dots > 1 || prevChr() == '.') {
@@ -86,12 +92,8 @@ public class Lexer {
         }
         return len;
     }
-    void skipSpaces() {
-        while (seek < input.length() && input.charAt(seek) == ' ') {
-            seek++;
-        }
-    }
-    Token lexToken() {
+
+    Token lexToken() throws Exception{
         skipSpaces();
         Character chr = getChr();
         Token curToken = new Token(TokenType.ILLEGAL, seek-1);
@@ -102,17 +104,20 @@ public class Lexer {
             } else {
                 curToken.setData(TokenType.ILLEGAL, -len);
             }
-            return curToken;
         }
         if (TokenMap.get(chr) != null) {
             curToken.setType(TokenMap.get(chr));
             return curToken;
         }
+        if (curToken.type == TokenType.ILLEGAL) {
+            throw new Exception("ILLEGAL TOKEN: \"" + getTokenString(curToken) + "\" at col " + (seek - curToken.length));
+        }
         return curToken;
     }
     void printTokens() {
         for (Token tok : tokens) {
-            System.out.print(tok.type + "(" + input.substring(tok.getStart(), tok.getEnd()) + "), ");
+            System.out.print(tok.type + "('" + getTokenString(tok) + "'), ");
         }
+        System.out.println();
     }
 }

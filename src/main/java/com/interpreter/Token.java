@@ -5,7 +5,7 @@ package com.interpreter;
 // that you don't need to instantiate an object to access its static member
 
 enum TokenType {
-    PLUS, MINUS, MULT, DIV, LPAREN, RPAREN, NUMBER, ILLEGAL
+    PLUS, MINUS, MULT, DIV, LPAREN, RPAREN, NUMBER, ILLEGAL, EOL
 }
 
 public class Token {
@@ -13,6 +13,11 @@ public class Token {
     private int pos;
     int length = 0;
 
+    public Token(TokenType kind) {      // to create implied/invisible operators
+        this.type = kind;
+        this.pos = 0;
+        this.length = 0;
+    }
     public Token(TokenType kind, int start) {
         this.type = kind;
         this.pos = start;
