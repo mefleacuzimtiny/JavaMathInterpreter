@@ -10,6 +10,8 @@ You have to lex one token at a time.
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import static com.interpreter.Errors.errAtIllegal;
+
 public class Lexer {
     static HashMap<Character, TokenType > TokenMap = new HashMap<>();
     String input;
@@ -21,6 +23,7 @@ public class Lexer {
         TokenMap.put('-', TokenType.MINUS);
         TokenMap.put('*', TokenType.MULT);
         TokenMap.put('/', TokenType.DIV);
+        TokenMap.put('^', TokenType.POW);
         TokenMap.put('(', TokenType.LPAREN);
         TokenMap.put(')', TokenType.RPAREN);
     }
@@ -110,7 +113,7 @@ public class Lexer {
             return curToken;
         }
         if (curToken.type == TokenType.ILLEGAL) {
-            throw new Exception("ILLEGAL TOKEN: \"" + getTokenString(curToken) + "\" at col " + (seek - curToken.length));
+            throw new Exception(errAtIllegal(curToken, input));
         }
         return curToken;
     }

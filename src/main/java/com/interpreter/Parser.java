@@ -1,6 +1,11 @@
 package com.interpreter;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+
+import static com.interpreter.Errors.errAt;
+import static com.interpreter.Errors.errAtUninitialized;
+import static com.interpreter.Errors.errAtUnterminated;
 
 // Constructs tree
 
@@ -64,6 +69,27 @@ class Node {
     }
 }
 
+class Precedence {
+    static ArrayList <ArrayList <TokenType>> PrecLevel = new ArrayList<>();
+
+    static {
+        PrecLevel.add(new ArrayList<TokenType>(Arrays.asList(TokenType.PLUS, TokenType.MINUS)));
+        PrecLevel.add(new ArrayList<TokenType>(Arrays.asList(TokenType.MULT, TokenType.DIV)));
+        PrecLevel.add(new ArrayList<TokenType>(Arrays.asList(TokenType.POW)));
+    }
+
+    public static boolean isInLevel(TokenType toktype, int lvl) {
+        return PrecLevel.get(lvl).contains(toktype);
+    }
+
+    public static int highest() {
+        return PrecLevel.size();
+    }
+    public static boolean highest(int lvl) {
+        return PrecLevel.size() == lvl;
+    }
+}
+
 public class Parser {
     ArrayList <Token> tokens;
     int pos = 0;
@@ -71,12 +97,26 @@ public class Parser {
     Node root;
     String input;
 
-    ArrayList <ArrayList <TokenType>> Precedence;
     public Parser(Lexer lexer) {
         tokens = lexer.tokens;
         input = lexer.input;
-//        generate();
+        generate();
     }
+
+    Node elementLvl(int lvl) {
+        if (lvl == Precedence.highest()) {
+            return factor();
+        }
+        Node parent = elementLvl(lvl+1);
+        while (!eol() && Precedence.isInLevel(curToken.type, lvl)) {
+            Token op_token = curToken;
+            adv();
+            parent = new Node(op_token, parent, elementLvl(lvl+1));
+        }
+        return parent;
+    }
+
+
     boolean eol() {
         return pos == tokens.size();
     }
@@ -91,12 +131,15 @@ public class Parser {
             return;
         }
         adv();
-        root = expression();
+        root = elementLvl(0);
+        //  root = expression();
 
         if (curToken.type != TokenType.EOL) {
+            // TODO: throw Uninitialized Delimiter Exception
             // if parsing ends prematurely (i.e tokens are remaining),
             // raise UNINITIALIZED DELIMITER EXCEPTION for uninitialized ')' delimiter
-            System.out.println(errAt(curToken, "Parsing ended prematurely. Uninitialized Delimiter '('"));
+            System.out.println(errAtUninitialized(curToken, input));
+            //  System.out.println(errAt(curToken, "Parsing ended prematurely. Uninitialized Delimiter '('"));
             System.out.println((tokens.size() - pos) + " tokens remain.");
         }
     }
@@ -126,19 +169,18 @@ public class Parser {
                 adv();
                 leaf = expression();
                 if (curToken.type != TokenType.RPAREN) {
-                    // throw UNTERMINATED '(' ERROR
-                    System.out.println(errAt(refToken, "Unterminated '('"));
+                    // TODO: throw Unterminated Scope Exception
+                    System.out.println(errAt(refToken, "Unterminated '('", input));
+                    System.out.println(errAtUnterminated(curToken, input));
                     break;
                 }
                 adv();
                 break;
             case TokenType.PLUS, TokenType.MINUS:
-                Token unary_op = curToken;
                 adv();
-                leaf = new Node(unary_op, factor());
+                leaf = new Node(leaf.token, factor());
                 break;
             case TokenType.NUMBER:
-//                Node coef = new Node(curToken);
                 adv();
                 if (curToken.type == TokenType.LPAREN) {
                     leaf = new Node(TokenType.MULT, leaf, factor());
@@ -146,9 +188,5 @@ public class Parser {
                 break;
         }
         return leaf;
-    }
-
-    String errAt(Token tok, String errTxt) {
-        return errTxt + " at col " + tok.getStart() + '\n' + input + '\n' + "~".repeat(tok.getStart()) + "^";
     }
 }
