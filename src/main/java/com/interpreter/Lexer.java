@@ -108,7 +108,7 @@ public class Lexer {
                 curToken.setData(TokenType.ILLEGAL, -len);
             }
         }
-        if (TokenMap.get(chr) != null) {
+        if (TokenMap.get(chr) != null) {;
             curToken.setType(TokenMap.get(chr));
             return curToken;
         }

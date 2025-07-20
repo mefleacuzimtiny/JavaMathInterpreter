@@ -4,14 +4,28 @@ package com.interpreter;
 // using "static" should remove the need to use "this", because "static" means
 // that you don't need to instantiate an object to access its static member
 
+import java.util.HashMap;
+
 enum TokenType {
     PLUS, MINUS, MULT, DIV, POW, LPAREN, RPAREN, NUMBER, ILLEGAL, EOL
 }
 
 public class Token {
+
     TokenType type;
     private int pos;
     int length = 0;
+
+    static HashMap<TokenType, String> TokToChr = new HashMap<>();
+    static {
+        TokToChr.put(TokenType.PLUS, "+");
+        TokToChr.put(TokenType.MINUS, "-");
+        TokToChr.put(TokenType.MULT, "*");
+        TokToChr.put(TokenType.DIV, "/");
+        TokToChr.put(TokenType.POW, "^");
+        TokToChr.put(TokenType.LPAREN, "(");
+        TokToChr.put(TokenType.RPAREN, ")");
+    }
 
     public Token(TokenType kind) {      // to create implied/invisible operators
         this.type = kind;
@@ -27,6 +41,10 @@ public class Token {
         this.type = kind;
         this.pos = start;
         this.length = len;
+    }
+
+    public String getOpChr() {
+        return TokToChr.get(type);
     }
 
     public int getStart() {

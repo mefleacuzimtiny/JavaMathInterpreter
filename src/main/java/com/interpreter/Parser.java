@@ -124,6 +124,10 @@ public class Parser {
         curToken = tokens.get(pos++);
         Lexer.getTokenString(curToken, input);
     }
+    void reg() {
+        curToken = tokens.get(pos--);
+        Lexer.getTokenString(curToken, input);
+    }
 
     public void generate() {
         if (tokens.isEmpty()) {
@@ -167,7 +171,7 @@ public class Parser {
             case TokenType.LPAREN:
                 Token refToken = curToken;
                 adv();
-                leaf = expression();
+                leaf = elementLvl(0);
                 if (curToken.type != TokenType.RPAREN) {
                     // TODO: throw Unterminated Scope Exception
                     System.out.println(errAt(refToken, "Unterminated '('", input));
