@@ -22,9 +22,10 @@ public class Executor {
     }
 
     double execute(Node curNode) {
-        if (curNode.token.type == null) {
+        if (curNode == null) {
             return 0;
         } else if (curNode.token.type == TokenType.NUMBER) {
+            return Double.parseDouble(tokenizer.getTokenString(curNode.token));
             // return stringtodouble()
         }
         double left = execute(curNode.left);
@@ -119,11 +120,12 @@ public class Executor {
 //        String test_input = "-12    + (5 - 12.123) - 2(4 - 18) + 5(18-4/3)/9";
 //        String test_input = "-12+(5-12)-2(4-18)+5(18-4/3)/9";
 //        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/3)/9";
+        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/3)/9";
 //        String test_input = "    -  1234       +5 ";
 //        String test_input = "-12.345^2 + 5(42-69)";
 //        String test_input = "-.345^2 + 5";
 //        String test_input = "   .   34";
-        String test_input = "(12 - 6)(12+25)";
+//        String test_input = "(12 - 6)(12+25)";
 
         // TODO: Map corresponding function calls to token types
         // TODO: fix bug involving implicit multiplication of two expressions
@@ -136,5 +138,7 @@ public class Executor {
         System.out.println();
         executor.printPostfix(executor.tree.root);
         executor.printTree(executor.tree.root, "", false);
+
+        System.out.println(executor.execute(executor.tree.root));
     }
 }
