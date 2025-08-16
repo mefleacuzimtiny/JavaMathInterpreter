@@ -24,7 +24,7 @@ public class Executor {
         tree = new Parser(tokenizer);
     }
 
-    double execute(Node curNode) throws ZeroDivisionException {      // expects zero division error
+    double execute(Node curNode) throws ArithmeticException {      // expects zero division error
         if (curNode == null) {
             return 0;
         } else if (curNode.token.type == TokenType.NUMBER) {

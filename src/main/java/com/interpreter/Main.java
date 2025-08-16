@@ -35,7 +35,7 @@ public class Main {
                 executor.printPostfix(executor.tree.root);
                 executor.printTree(executor.tree.root, "", false);
                 System.out.println(executor.execute(executor.tree.root));
-            } catch (ZeroDivisionException | IllegalTokenException | UnterminatedSubexprException |
+            } catch (ArithmeticException | IllegalTokenException | UnterminatedSubexprException |
                      UninitializedSubexprException e) {
                 System.out.println(e.getMessage());
             }
