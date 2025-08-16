@@ -2,7 +2,7 @@ package com.interpreter.exceptions;
 
 import com.interpreter.Token;
 
-import static com.interpreter.Errors.errAtUnterminated;
+import static com.interpreter.exceptions.Errors.errAtUnterminated;
 
 public class UnterminatedSubexprException extends RuntimeException {
     public UnterminatedSubexprException(Token tok, String src) {

@@ -1,4 +1,6 @@
-package com.interpreter;
+package com.interpreter.exceptions;
+
+import com.interpreter.Token;
 
 import static com.interpreter.Lexer.getTokenString;
 

@@ -1,6 +1,5 @@
 package com.interpreter;
 
-import com.interpreter.Token;
 import com.interpreter.exceptions.IllegalTokenException;
 
 /*
@@ -10,8 +9,6 @@ You have to lex one token at a time.
 
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import static com.interpreter.Errors.errAtIllegal;
 
 public class Lexer {
 

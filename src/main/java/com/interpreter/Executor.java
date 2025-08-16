@@ -24,7 +24,7 @@ public class Executor {
         tree = new Parser(tokenizer);
     }
 
-    double execute(Node curNode) throws ArithmeticException {      // expects zero division error
+    double execute(Node curNode) throws ZeroDivisionException {      // expects zero division error
         if (curNode == null) {
             return 0;
         } else if (curNode.token.type == TokenType.NUMBER) {
@@ -118,31 +118,4 @@ public class Executor {
         }
     }
 
-
-    public static void main(String[] args) {
-//        String test_input = "-12    + (5 - 12.123) - 2(4 - 18) + 5(18-4/3)/9";
-//        String test_input = "-12+(5-12)-2(4-18)+5(18-4/3)/9";
-        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/0)/9";
-//        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/3)@)/9";
-//        String test_input = "    -  1234       +5 ";
-//        String test_input = "-----12.345^4 + 5(42-69)";
-//        String test_input = "-.345^2 + 5";
-//        String test_input = "   .   34";
-//        String test_input = "(-+--+-12 - 6)(12+-25)";
-
-        // TODO: Map corresponding function calls to token types
-        // TODO: Handle errors
-
-        Executor executor = new Executor(test_input);
-        executor.tokenizer.printTokens();
-        executor.printInfix(executor.tree.root);
-        System.out.println();
-        executor.printPostfix(executor.tree.root);
-        executor.printTree(executor.tree.root, "", false);
-        try {
-            System.out.println(executor.execute(executor.tree.root));
-        } catch (ArithmeticException | IllegalTokenException | UnterminatedSubexprException | UninitializedSubexprException e) {
-//            System.out.println(e.getMessage());
-        }
-    }
 }

@@ -1,9 +1,8 @@
 package com.interpreter.exceptions;
 
-import com.interpreter.Errors.*;
 import com.interpreter.Token;
 
-import static com.interpreter.Errors.errAtIllegal;
+import static com.interpreter.exceptions.Errors.errAtIllegal;
 
 public class IllegalTokenException extends RuntimeException{
     public IllegalTokenException(Token tok, String src) {

@@ -2,7 +2,7 @@ package com.interpreter.exceptions;
 
 import com.interpreter.Token;
 
-import static com.interpreter.Errors.errAtUninitialized;
+import static com.interpreter.exceptions.Errors.errAtUninitialized;
 
 public class UninitializedSubexprException extends RuntimeException {
     public UninitializedSubexprException(Token tok, String src, int rem_toks) {
