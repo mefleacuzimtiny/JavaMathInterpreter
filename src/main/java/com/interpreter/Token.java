@@ -7,7 +7,18 @@ package com.interpreter;
 import java.util.HashMap;
 
 enum TokenType {
-    PLUS, MINUS, MULT, DIV, POW, LPAREN, RPAREN, NUMBER, ILLEGAL, EOL
+    UNARY,
+    PLUS,
+    MINUS,
+    MULT,
+    DIV,
+    POW,
+    PERC,
+    LPAREN,
+    RPAREN,
+    NUMBER,
+    ILLEGAL,
+    EOL,
 }
 
 public class Token {
@@ -23,6 +34,7 @@ public class Token {
         TokToChr.put(TokenType.MULT, "*");
         TokToChr.put(TokenType.DIV, "/");
         TokToChr.put(TokenType.POW, "^");
+        TokToChr.put(TokenType.PERC, "%");
         TokToChr.put(TokenType.LPAREN, "(");
         TokToChr.put(TokenType.RPAREN, ")");
     }
@@ -65,5 +77,8 @@ public class Token {
     public void setData(TokenType tokentype, int len) {
         this.type = tokentype;
         this.length = len;
+    }
+    public String getData(String src) {
+        return src.substring(this.pos, this.length);
     }
 }

@@ -9,6 +9,9 @@ Traverses Tree (AST):
         accumulates result at root node
  */
 
+import com.interpreter.exceptions.*;
+
+
 public class Executor {
 
     String input;
@@ -21,12 +24,11 @@ public class Executor {
         tree = new Parser(tokenizer);
     }
 
-    double execute(Node curNode) {
+    double execute(Node curNode) throws ArithmeticException {      // expects zero division error
         if (curNode == null) {
             return 0;
         } else if (curNode.token.type == TokenType.NUMBER) {
             return Double.parseDouble(tokenizer.getTokenString(curNode.token));
-            // return stringtodouble()
         }
         double left = execute(curNode.left);
         double right = execute(curNode.right);
@@ -37,7 +39,9 @@ public class Executor {
                 return left - right;
             case DIV:
                 if (right == 0) {
-                    // throw zero division error
+//                    throw new ArithmeticException(Errors.errAt(curNode.token, "Division by zero", input));
+//                    throw new ZeroDivisionException(Errors.errAt(curNode.token, "Division by zero", input));
+                    throw new ZeroDivisionException(curNode.token, input);
                 }
                 return left / right;
             case MULT:
@@ -116,29 +120,31 @@ public class Executor {
         }
     }
 
+
     public static void main(String[] args) {
 //        String test_input = "-12    + (5 - 12.123) - 2(4 - 18) + 5(18-4/3)/9";
 //        String test_input = "-12+(5-12)-2(4-18)+5(18-4/3)/9";
-//        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/3)/9";
         String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/3)/9";
+//        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/3)@)/9";
 //        String test_input = "    -  1234       +5 ";
-//        String test_input = "-12.345^2 + 5(42-69)";
+//        String test_input = "-----12.345^4 + 5(42-69)";
 //        String test_input = "-.345^2 + 5";
 //        String test_input = "   .   34";
-//        String test_input = "(12 - 6)(12+25)";
+//        String test_input = "(-+--+-12 - 6)(12+-25)";
 
         // TODO: Map corresponding function calls to token types
-        // TODO: fix bug involving implicit multiplication of two expressions
-        // TODO: fix bug where unary operators have higher precedence than POW
         // TODO: Handle errors
-        Executor executor = new Executor(test_input);
 
+        Executor executor = new Executor(test_input);
         executor.tokenizer.printTokens();
         executor.printInfix(executor.tree.root);
         System.out.println();
         executor.printPostfix(executor.tree.root);
         executor.printTree(executor.tree.root, "", false);
-
-        System.out.println(executor.execute(executor.tree.root));
+        try {
+            System.out.println(executor.execute(executor.tree.root));
+        } catch (ArithmeticException | IllegalTokenException | UnterminatedSubexprException | UninitializedSubexprException e) {
+//            System.out.println(e.getMessage());
+        }
     }
 }

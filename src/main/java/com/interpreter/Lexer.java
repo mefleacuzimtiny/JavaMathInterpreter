@@ -1,6 +1,7 @@
 package com.interpreter;
 
 import com.interpreter.Token;
+import com.interpreter.exceptions.IllegalTokenException;
 
 /*
 Remember that for any lexer... don't try to create the stream of tokens in one go...
@@ -13,6 +14,7 @@ import java.util.HashMap;
 import static com.interpreter.Errors.errAtIllegal;
 
 public class Lexer {
+
     static HashMap<Character, TokenType > TokenMap = new HashMap<>();
     String input;
     int seek = 0;
@@ -37,6 +39,7 @@ public class Lexer {
         if (tok.type == TokenType.EOL) {
             return "EOL";
         }
+
         return input.substring(tok.getStart(), tok.getEnd());
     }
     public static String getTokenString(Token tok, String inp) {
@@ -58,26 +61,26 @@ public class Lexer {
         return input.charAt(seek++);
     }
     void tokenize() {
-        try {
-            while (seek < input.length()) {
-                tokens.add(lexToken());
-            }
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        while (seek < input.length()) {
+            tokens.add(lexToken());
         }
         tokens.add(new Token(TokenType.EOL, -1));
     }
+
     void skipSpaces() {
         while (seek < input.length() && input.charAt(seek) == ' ') {
             seek++;
         }
     }
+
     int numTokenLen(char startchar) {
         int len = 1;
         int dots = startchar == '.'? 1 : 0;
         Character chr = startchar;
+
         while (seek < input.length()) {
             chr = getChr();
+
             if (Character.isDigit(chr)) {
                 len++;
             } else if (chr == '.') {
@@ -87,36 +90,46 @@ public class Lexer {
                 break;
             }
         }
+
         if (seek != input.length() || chr == ')') { // if guard is to prevent the last token from repeating if it's a number token
             seek--;
         }
+
         if (dots > 1 || prevChr() == '.') {
             return -len;
         }
         return len;
     }
 
-    Token lexToken() throws Exception{
+    Token lexToken(){
         skipSpaces();
         Character chr = getChr();
         Token curToken = new Token(TokenType.ILLEGAL, seek-1);
+
         if (Character.isDigit(chr) || chr == '.') {
             int len = numTokenLen(chr);
+
             if (len > 0) {
                 curToken.setData(TokenType.NUMBER, len);
             } else {
                 curToken.setData(TokenType.ILLEGAL, -len);
             }
         }
+
         if (TokenMap.get(chr) != null) {;
             curToken.setType(TokenMap.get(chr));
             return curToken;
         }
+
         if (curToken.type == TokenType.ILLEGAL) {
-            throw new Exception(errAtIllegal(curToken, input));
+            //TODO: Swap out the generic exception for IllegalTokenException
+//            throw new Exception(errAtIllegal(curToken, input));
+//            throw new IllegalTokenException(errAtIllegal(curToken, input));
+            throw new IllegalTokenException(curToken, input);
         }
         return curToken;
     }
+
     void printTokens() {
         for (Token tok : tokens) {
             System.out.print(tok.type + "('" + getTokenString(tok) + "'), ");
