@@ -39,9 +39,7 @@ public class Executor {
                 return left - right;
             case DIV:
                 if (right == 0) {
-//                    throw new ArithmeticException(Errors.errAt(curNode.token, "Division by zero", input));
-//                    throw new ZeroDivisionException(Errors.errAt(curNode.token, "Division by zero", input));
-                    throw new ZeroDivisionException(curNode.token, input);
+                    throw new ZeroDivisionException(curNode.right.token, input);
                 }
                 return left / right;
             case MULT:
@@ -124,7 +122,7 @@ public class Executor {
     public static void main(String[] args) {
 //        String test_input = "-12    + (5 - 12.123) - 2(4 - 18) + 5(18-4/3)/9";
 //        String test_input = "-12+(5-12)-2(4-18)+5(18-4/3)/9";
-        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/3)/9";
+        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/0)/9";
 //        String test_input = "-12^2 + (5 - 12.345) - 2(4-18) + 5(18-4/3)@)/9";
 //        String test_input = "    -  1234       +5 ";
 //        String test_input = "-----12.345^4 + 5(42-69)";

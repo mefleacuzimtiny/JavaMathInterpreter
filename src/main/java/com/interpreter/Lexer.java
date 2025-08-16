@@ -122,9 +122,6 @@ public class Lexer {
         }
 
         if (curToken.type == TokenType.ILLEGAL) {
-            //TODO: Swap out the generic exception for IllegalTokenException
-//            throw new Exception(errAtIllegal(curToken, input));
-//            throw new IllegalTokenException(errAtIllegal(curToken, input));
             throw new IllegalTokenException(curToken, input);
         }
         return curToken;

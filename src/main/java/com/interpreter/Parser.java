@@ -192,11 +192,7 @@ public class Parser {
         adv();
         root = expression();
         if (curToken.type != TokenType.EOL) {
-            // TODO: throw Uninitialized Delimiter Exception
-            // raise UNINITIALIZED DELIMITER EXCEPTION for uninitialized ')' delimiter
-//            throw new BraceMismatchException("Parsing ended prematurely\n" + errAtUninitialized(curToken, input) + "\n" + (tokens.size() - pos) + " tokens remain.", input);
             throw new UninitializedSubexprException(curToken, input, tokens.size() - pos);
-//            System.out.println("Parsing ended prematurely\n" + errAtUninitialized(curToken, input) + "\n" + (tokens.size() - pos) + " tokens remain.");
         }
     }
 
@@ -243,12 +239,7 @@ public class Parser {
                 adv();
                 leaf = expression();
                 if (curToken.type != TokenType.RPAREN) {
-//                    System.out.println(errAt(refToken, "Unterminated '('", input));
-//                    System.out.println(errAtUnterminated(curToken, input));
-//                    throw new BraceMisMatch
-//                    throw new BraceMismatchException("Unterminated '('" + errAtUnterminated(curToken, input), input);
-//                    throw new BraceMismatchException("Unterminated '('", input);
-                    throw new UnterminatedSubexprException(curToken, input);
+                    throw new UnterminatedSubexprException(refToken, input);
                 }
                 adv();
                 if (curToken.type == TokenType.LPAREN) {

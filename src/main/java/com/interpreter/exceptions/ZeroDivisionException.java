@@ -5,7 +5,8 @@ import com.interpreter.Token;
 
 //import static com.interpreter.Errors.errAt;
 
-public class ZeroDivisionException extends ArithmeticException{
+//public class ZeroDivisionException extends ArithmeticException{
+public class ZeroDivisionException extends RuntimeException{
     public ZeroDivisionException(String errTxt) {
         super(errTxt);
     }
